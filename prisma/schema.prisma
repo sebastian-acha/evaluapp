@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Tenant / Empresa
+model Empresa {
+  id            String       @id @default(cuid())
+  nombre        String
+  subdominio    String       @unique
+  logo          String?
+  colorPrimario String?
+  activa        Boolean      @default(true)
+  personas      Persona[]
+  evaluaciones  Evaluacion[]
+  createdAt     DateTime     @default(now())
+}
+
+// Persona (empleado)
+model Persona {
+  id              String       @id @default(cuid())
+  empresaId       String
+  empresa         Empresa      @relation(fields: [empresaId], references: [id])
+  nombres         String
+  apellidoPaterno String
+  apellidoMaterno String
+  rut             String
+  cargo           String
+  departamento    String
+  email           String
+  activa          Boolean      @default(true)
+  // Relaciones de evaluación
+  comoEvaluador   Asignacion[] @relation("Evaluador")
+  comoEvaluado    Asignacion[] @relation("Evaluado")
+}
+
+// Evaluación
+model Evaluacion {
+  id           String           @id @default(cuid())
+  empresaId    String
+  empresa      Empresa          @relation(fields: [empresaId], references: [id])
+  nombre       String
+  descripcion  String?
+  fechaInicio  DateTime
+  fechaFin     DateTime
+  estado       EstadoEvaluacion @default(BORRADOR)
+  esPlantilla  Boolean          @default(false)
+  plantillaId  String?          // si fue copiada de una plantilla
+  secciones    Seccion[]
+  asignaciones Asignacion[]
+  createdAt    DateTime         @default(now())
+}
+
+enum EstadoEvaluacion {
+  BORRADOR
+  ACTIVA
+  CERRADA
+  ARCHIVADA
+}
+
+// Sección de la evaluación
+model Seccion {
+  id           String     @id @default(cuid())
+  evaluacionId String
+  evaluacion   Evaluacion @relation(fields: [evaluacionId], references: [id])
+  nombre       String
+  descripcion  String?
+  peso         Float      @default(1.0) // para ponderación
+  esAnonima    Boolean    @default(false)
+  orden        Int
+  preguntas    Pregunta[]
+}
+
+// Pregunta
+model Pregunta {
+  id         String       @id @default(cuid())
+  seccionId  String
+  seccion    Seccion      @relation(fields: [seccionId], references: [id])
+  texto      String
+  tipo       TipoPregunta @default(RADIO)
+  peso       Float        @default(1.0)
+  orden      Int
+  opciones   Opcion[]
+  respuestas Respuesta[]
+}
+
+enum TipoPregunta {
+  RADIO
+  LIKERT
+  TEXTO_LIBRE
+  RANKING
+}
+
+// Opción de respuesta
+model Opcion {
+  id         String   @id @default(cuid())
+  preguntaId String
+  pregunta   Pregunta @relation(fields: [preguntaId], references: [id])
+  texto      String
+  valor      Float    // valor numérico para ponderación
+  esCorrecta Boolean  @default(false)
+  orden      Int
+}
+
+// Asignación: quién evalúa a quién, en qué evaluación y desde qué perspectiva
+model Asignacion {
+  id           String          @id @default(cuid())
+  evaluacionId String
+  evaluacion   Evaluacion      @relation(fields: [evaluacionId], references: [id])
+  evaluadorId  String
+  evaluador    Persona         @relation("Evaluador", fields: [evaluadorId], references: [id])
+  evaluadoId   String
+  evaluado     Persona         @relation("Evaluado", fields: [evaluadoId], references: [id])
+  perspectiva  Perspectiva     @default(PAR)
+  estado       EstadoRespuesta @default(PENDIENTE)
+  token        String          @unique // token único para el link del formulario
+  completadoEn DateTime?
+  respuestas   Respuesta[]
+}
+
+enum Perspectiva {
+  AUTOEVALUACION
+  PAR
+  JEFE
+  SUBORDINADO
+}
+
+enum EstadoRespuesta {
+  PENDIENTE
+  EN_CURSO
+  COMPLETADO
+}
+
+// Respuesta individual
+model Respuesta {
+  id            String     @id @default(cuid())
+  asignacionId  String
+  asignacion    Asignacion @relation(fields: [asignacionId], references: [id])
+  preguntaId    String
+  pregunta      Pregunta   @relation(fields: [preguntaId], references: [id])
+  opcionId      String?    // para RADIO y LIKERT
+  textoLibre    String?    // para TEXTO_LIBRE
+  valorNumerico Float?     // calculado al guardar
+  createdAt     DateTime   @default(now())
+}
