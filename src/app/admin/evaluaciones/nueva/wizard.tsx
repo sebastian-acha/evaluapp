@@ -47,6 +47,7 @@ export interface OpcionData {
   id: string;
   texto: string;
   valor: number;
+  esCorrecta?: boolean;
 }
 
 import { Step2Secciones } from "./step2-secciones";
@@ -163,18 +164,15 @@ function Step1General({ data, setData, onNext }: { data: EvaluacionData, setData
           <div className="space-y-2 flex flex-col">
             <Label>Fecha de Inicio</Label>
             <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="outline" className={cn("justify-start text-left font-normal", !data.fechaInicio && "text-muted-foreground")}>
+              <PopoverTrigger render={<Button variant="outline" className={cn("justify-start text-left font-normal", !data.fechaInicio && "text-muted-foreground")} />}>
                   <CalendarIcon className="mr-2 h-4 w-4" />
                   {data.fechaInicio ? format(data.fechaInicio, "PPP", { locale: es }) : <span>Seleccionar fecha</span>}
-                </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0">
                 <Calendar
                   mode="single"
                   selected={data.fechaInicio}
                   onSelect={(date) => setData({ ...data, fechaInicio: date })}
-                  initialFocus
                 />
               </PopoverContent>
             </Popover>
@@ -183,18 +181,15 @@ function Step1General({ data, setData, onNext }: { data: EvaluacionData, setData
           <div className="space-y-2 flex flex-col">
             <Label>Fecha de Fin (Cierre esperado)</Label>
             <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="outline" className={cn("justify-start text-left font-normal", !data.fechaFin && "text-muted-foreground")}>
+              <PopoverTrigger render={<Button variant="outline" className={cn("justify-start text-left font-normal", !data.fechaFin && "text-muted-foreground")} />}>
                   <CalendarIcon className="mr-2 h-4 w-4" />
                   {data.fechaFin ? format(data.fechaFin, "PPP", { locale: es }) : <span>Seleccionar fecha</span>}
-                </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0">
                 <Calendar
                   mode="single"
                   selected={data.fechaFin}
                   onSelect={(date) => setData({ ...data, fechaFin: date })}
-                  initialFocus
                 />
               </PopoverContent>
             </Popover>

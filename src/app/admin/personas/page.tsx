@@ -6,11 +6,12 @@ import prisma from "@/lib/db";
 export default async function PersonasPage({
   searchParams,
 }: {
-  searchParams: { q?: string; depto?: string };
+  searchParams: Promise<{ q?: string; depto?: string }>;
 }) {
   const tenant = await requireCurrentTenant();
-  const search = searchParams.q || "";
-  const depto = searchParams.depto || "Todos";
+  const resolvedSearchParams = await searchParams;
+  const search = resolvedSearchParams.q || "";
+  const depto = resolvedSearchParams.depto || "Todos";
 
   const personas = await getPersonas(depto, search);
   

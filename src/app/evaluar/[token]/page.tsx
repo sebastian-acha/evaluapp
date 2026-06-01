@@ -4,8 +4,9 @@ import { EvaluationForm } from "./evaluation-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-export default async function EvaluarPage({ params }: { params: { token: string } }) {
-  const asignacion = await getAsignacionByToken(params.token);
+export default async function EvaluarPage({ params }: { params: Promise<{ token: string }> }) {
+  const resolvedParams = await params;
+  const asignacion = await getAsignacionByToken(resolvedParams.token);
 
   if (!asignacion) {
     notFound();

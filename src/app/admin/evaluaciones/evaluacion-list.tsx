@@ -6,7 +6,7 @@ import { es } from "date-fns/locale";
 import { Plus, MoreHorizontal, Play, Lock, Copy, FileBarChart, Trash, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, DropdownMenuGroup } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { deleteEvaluacion, updateEstadoEvaluacion } from "./actions";
@@ -114,44 +114,44 @@ export function EvaluacionList({ initialData }: EvaluacionListProps) {
                   </TableCell>
                   <TableCell>
                     <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                          <MoreHorizontal className="h-4 w-4" />
-                        </Button>
+                      <DropdownMenuTrigger render={<Button variant="ghost" className="h-8 w-8 p-0" />}>
+                        <MoreHorizontal className="h-4 w-4" />
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-                        <DropdownMenuItem onClick={() => router.push(`/admin/evaluaciones/${ev.id}`)}>
-                          Ver detalles
-                        </DropdownMenuItem>
-                        
-                        {ev.estado === "BORRADOR" && (
-                          <>
-                            <DropdownMenuItem onClick={() => handleEstado(ev.id, "ACTIVA")}>
-                              <Play className="mr-2 h-4 w-4" /> Abrir Evaluación
-                            </DropdownMenuItem>
-                            <DropdownMenuItem onClick={() => router.push(`/admin/evaluaciones/nueva?clone=${ev.id}`)}>
-                              <Copy className="mr-2 h-4 w-4" /> Duplicar
-                            </DropdownMenuItem>
-                          </>
-                        )}
-
-                        {ev.estado === "ACTIVA" && (
-                          <DropdownMenuItem onClick={() => handleEstado(ev.id, "CERRADA")}>
-                            <Lock className="mr-2 h-4 w-4" /> Cerrar Evaluación
+                        <DropdownMenuGroup>
+                          <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+                          <DropdownMenuItem onClick={() => router.push(`/admin/evaluaciones/${ev.id}`)}>
+                            Ver detalles
                           </DropdownMenuItem>
-                        )}
+                          
+                          {ev.estado === "BORRADOR" && (
+                            <>
+                              <DropdownMenuItem onClick={() => handleEstado(ev.id, "ACTIVA")}>
+                                <Play className="mr-2 h-4 w-4" /> Abrir Evaluación
+                              </DropdownMenuItem>
+                              <DropdownMenuItem onClick={() => router.push(`/admin/evaluaciones/nueva?clone=${ev.id}`)}>
+                                <Copy className="mr-2 h-4 w-4" /> Duplicar
+                              </DropdownMenuItem>
+                            </>
+                          )}
 
-                        {(ev.estado === "CERRADA" || ev.estado === "ARCHIVADA") && (
-                          <DropdownMenuItem onClick={() => router.push(`/admin/reportes?evaluacion=${ev.id}`)}>
-                            <FileBarChart className="mr-2 h-4 w-4" /> Ver Reportes
+                          {ev.estado === "ACTIVA" && (
+                            <DropdownMenuItem onClick={() => handleEstado(ev.id, "CERRADA")}>
+                              <Lock className="mr-2 h-4 w-4" /> Cerrar Evaluación
+                            </DropdownMenuItem>
+                          )}
+
+                          {(ev.estado === "CERRADA" || ev.estado === "ARCHIVADA") && (
+                            <DropdownMenuItem onClick={() => router.push(`/admin/reportes?evaluacion=${ev.id}`)}>
+                              <FileBarChart className="mr-2 h-4 w-4" /> Ver Reportes
+                            </DropdownMenuItem>
+                          )}
+                          
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem className="text-red-600" onClick={() => setDeleteId(ev.id)}>
+                            <Trash className="mr-2 h-4 w-4" /> Eliminar
                           </DropdownMenuItem>
-                        )}
-                        
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem className="text-red-600" onClick={() => setDeleteId(ev.id)}>
-                          <Trash className="mr-2 h-4 w-4" /> Eliminar
-                        </DropdownMenuItem>
+                        </DropdownMenuGroup>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>

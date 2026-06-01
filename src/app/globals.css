@@ -1,94 +1,124 @@
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+/* Tailwind */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ====================== Shadcn/UI Variables (Windmill Dashboard Aesthetic) ====================== */
+@layer base {
+  :root {
+    --background: 210 20% 98%; /* #f9fafb */
+    --foreground: 228 16% 35%; /* #4c4f69 */
+    --card: 0 0% 100%; /* #ffffff */
+    --card-foreground: 217 26% 20%; /* #252f3f */
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 26% 20%;
+    
+    /* Primary: Purple (#7e3af2) */
+    --primary: 262 83% 59%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary/Muted: Soft gray */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 24% 95%; /* #f3f4f6 */
+    --muted-foreground: 215 16% 47%; /* #6b7280 */
+    
+    --accent: 210 24% 95%;
+    --accent-foreground: 222 47% 11%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 220 13% 91%; /* #e5e7eb */
+    --input: 220 13% 91%;
+    --ring: 262 83% 59%;
+    
+    --chart-1: 262 83% 59%;
+    --chart-2: 185 92% 32%;
+    --chart-3: 16 100% 56%;
+    --chart-4: 220 90% 53%;
+    --chart-5: 142 76% 36%;
+    
+    --radius: 0.5rem; /* Softer, friendlier corners for Windmill */
+    
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 228 16% 35%;
+    --sidebar-primary: 262 83% 59%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 24% 95%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 262 83% 59%;
+  }
+
+  .dark {
+    --background: 225 12% 8%; /* #121317 */
+    --foreground: 210 2% 84%; /* #d5d6d7 */
+    --card: 227 15% 12%; /* #1a1c23 */
+    --card-foreground: 210 20% 96%; /* #f4f5f7 */
+    --popover: 227 15% 12%;
+    --popover-foreground: 210 20% 96%;
+    
+    /* Primary: Lighter Purple for dark mode (#9e70f6) */
+    --primary: 261 88% 70%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 227 11% 16%;
+    --secondary-foreground: 210 20% 96%;
+    --muted: 227 11% 16%;
+    --muted-foreground: 0 0% 62%;
+    --accent: 227 11% 16%;
+    --accent-foreground: 210 20% 96%;
+    
+    --destructive: 0 92% 74%;
+    --destructive-foreground: 222 47% 11%;
+    
+    --border: 227 11% 16%;
+    --input: 227 11% 16%;
+    --ring: 261 88% 70%;
+    
+    --chart-1: 261 88% 70%;
+    --chart-2: 186 94% 26%;
+    --chart-3: 16 100% 56%;
+    --chart-4: 220 90% 53%;
+    --chart-5: 142 76% 36%;
+    
+    --sidebar: 227 15% 12%;
+    --sidebar-foreground: 210 2% 84%;
+    --sidebar-primary: 261 88% 70%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 227 11% 16%;
+    --sidebar-accent-foreground: 210 20% 96%;
+    --sidebar-border: 227 11% 16%;
+    --sidebar-ring: 261 88% 70%;
+  }
+
+  /* Aquí aplicamos border-border después de definir las variables */
+  * {
+    border-color: hsl(var(--border));
+    outline-color: hsl(var(--ring));
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
+}
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+  
+  .glass-header {
+    @apply bg-background/80 backdrop-blur-md border-b sticky top-0 z-50;
+  }
 }
 
-@layer base {
-  .theme {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
-  }
-  :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-  }
-  .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-  }
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
-  }
+
+.lucide.lucide-users.w-5.h-5 {
+  display: inline-block;
 }

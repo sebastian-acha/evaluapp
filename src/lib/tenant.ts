@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import prisma from "./db";
 
 export async function getCurrentTenant() {
-  const headersList = headers();
+  const headersList = await headers();
   const subdomain = headersList.get("x-tenant-subdomain");
 
   if (!subdomain) {

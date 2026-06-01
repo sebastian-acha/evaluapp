@@ -96,7 +96,7 @@ export function ReportClient({ evaluaciones }: ReportClientProps) {
         <CardContent className="flex flex-col sm:flex-row gap-4">
           <div className="flex-1 space-y-2">
             <label className="text-sm font-medium">Evaluación</label>
-            <Select value={evaluacionId} onValueChange={setEvaluacionId}>
+            <Select value={evaluacionId} onValueChange={(val) => { if (val) setEvaluacionId(val); }}>
               <SelectTrigger>
                 <SelectValue placeholder="Selecciona una evaluación..." />
               </SelectTrigger>
@@ -110,7 +110,7 @@ export function ReportClient({ evaluaciones }: ReportClientProps) {
           
           <div className="flex-1 space-y-2">
             <label className="text-sm font-medium">Persona Evaluada</label>
-            <Select value={personaId} onValueChange={setPersonaId} disabled={!evaluacionId || loadingPersonas}>
+            <Select value={personaId} onValueChange={(val) => { if (val) setPersonaId(val); }} disabled={!evaluacionId || loadingPersonas}>
               <SelectTrigger>
                 {loadingPersonas ? <Loader2 className="h-4 w-4 animate-spin" /> : <SelectValue placeholder="Selecciona una persona..." />}
               </SelectTrigger>

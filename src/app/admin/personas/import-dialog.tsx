@@ -36,7 +36,7 @@ export function ImportDialog({ open, onOpenChange }: ImportDialogProps) {
         const data = results.data;
         
         try {
-          const res = await importPersonas(data);
+          const res = await importPersonas(data as Record<string, unknown>[]);
           
           if (res.success) {
             toast.success(`Importación completada: ${res.successCount} exitosos, ${res.errorCount} errores`);

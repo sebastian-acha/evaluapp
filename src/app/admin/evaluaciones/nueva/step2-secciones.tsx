@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Plus, Trash2, ChevronUp, ChevronDown } from "lucide-react";
+import { Plus, Trash2, ChevronUp, ChevronDown, Check } from "lucide-react";
 import { v4 as uuidv4 } from "uuid";
 
 interface Step2Props {
@@ -56,8 +56,8 @@ export function Step2Secciones({ data, setData }: Step2Props) {
       tipo: "RADIO",
       peso: 1,
       opciones: [
-        { id: uuidv4(), texto: "Opción 1", valor: 1 },
-        { id: uuidv4(), texto: "Opción 2", valor: 2 }
+        { id: uuidv4(), texto: "Opción 1", valor: 1, esCorrecta: false },
+        { id: uuidv4(), texto: "Opción 2", valor: 2, esCorrecta: false }
       ]
     };
     const newSecciones = data.secciones.map(s => {
@@ -116,7 +116,7 @@ export function Step2Secciones({ data, setData }: Step2Props) {
           ...s,
           preguntas: s.preguntas.map(p => {
             if (p.id === preguntaId) {
-              const newOpcion: OpcionData = { id: uuidv4(), texto: `Opción ${p.opciones.length + 1}`, valor: p.opciones.length + 1 };
+              const newOpcion: OpcionData = { id: uuidv4(), texto: `Opción ${p.opciones.length + 1}`, valor: p.opciones.length + 1, esCorrecta: false };
               return { ...p, opciones: [...p.opciones, newOpcion] };
             }
             return p;
@@ -138,6 +138,30 @@ export function Step2Secciones({ data, setData }: Step2Props) {
               return {
                 ...p,
                 opciones: p.opciones.map(o => o.id === opcionId ? { ...o, [field]: value } : o)
+              };
+            }
+            return p;
+          })
+        };
+      }
+      return s;
+    });
+    setData({ ...data, secciones: newSecciones });
+  };
+
+  const setCorrectOption = (seccionId: string, preguntaId: string, opcionId: string, isRadio: boolean) => {
+    const newSecciones = data.secciones.map(s => {
+      if (s.id === seccionId) {
+        return {
+          ...s,
+          preguntas: s.preguntas.map(p => {
+            if (p.id === preguntaId) {
+              return {
+                ...p,
+                opciones: p.opciones.map(o => ({
+                  ...o,
+                  esCorrecta: o.id === opcionId ? !o.esCorrecta : (isRadio ? false : o.esCorrecta)
+                }))
               };
             }
             return p;
@@ -260,9 +284,20 @@ export function Step2Secciones({ data, setData }: Step2Props) {
                           <Label className="text-xs text-muted-foreground uppercase">Opciones de Respuesta</Label>
                           {pregunta.opciones.map((opcion, oIdx) => (
                             <div key={opcion.id} className="flex gap-2 items-center">
+                              {pregunta.tipo === "RADIO" && (
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  className={`h-8 w-8 rounded-full flex-shrink-0 ${opcion.esCorrecta ? "text-green-600 bg-green-100 hover:bg-green-200 hover:text-green-700" : "text-muted-foreground hover:bg-muted"}`}
+                                  onClick={() => setCorrectOption(seccion.id, pregunta.id, opcion.id, true)}
+                                  title={opcion.esCorrecta ? "Respuesta correcta" : "Marcar como correcta"}
+                                >
+                                  <Check className="h-4 w-4" />
+                                </Button>
+                              )}
                               <Input className="h-8 flex-1" value={opcion.texto} onChange={(e) => updateOpcion(seccion.id, pregunta.id, opcion.id, "texto", e.target.value)} placeholder="Texto de la opción" />
                               <Input className="h-8 w-20" type="number" value={opcion.valor} onChange={(e) => updateOpcion(seccion.id, pregunta.id, opcion.id, "valor", parseFloat(e.target.value))} placeholder="Valor" title="Valor numérico para cálculo" />
-                              <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-red-500" onClick={() => removeOpcion(seccion.id, pregunta.id, opcion.id)}>
+                              <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-red-500 flex-shrink-0" onClick={() => removeOpcion(seccion.id, pregunta.id, opcion.id)}>
                                 <Trash2 className="h-3 w-3" />
                               </Button>
                             </div>

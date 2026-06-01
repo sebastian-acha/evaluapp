@@ -7,7 +7,7 @@ import { Persona } from "@prisma/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuGroup } from "@/components/ui/dropdown-menu";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { togglePersonaActive } from "./actions";
@@ -35,7 +35,7 @@ export function PersonaClient({ initialData, departamentos, searchQuery, selecte
     router.push(`/admin/personas?${params.toString()}`);
   };
 
-  const handleDeptoChange = (value: string) => {
+  const handleDeptoChange = (value: string | null) => {
     const params = new URLSearchParams(window.location.search);
     if (value && value !== "Todos") params.set("depto", value);
     else params.delete("depto");
@@ -133,10 +133,8 @@ export function PersonaClient({ initialData, departamentos, searchQuery, selecte
                   </TableCell>
                   <TableCell>
                     <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                          <MoreHorizontal className="h-4 w-4" />
-                        </Button>
+                      <DropdownMenuTrigger render={<Button variant="ghost" className="h-8 w-8 p-0" />}>
+                        <MoreHorizontal className="h-4 w-4" />
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem onClick={() => { setEditingPersona(persona); setIsDialogOpen(true); }}>

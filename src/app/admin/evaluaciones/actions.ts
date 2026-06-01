@@ -158,6 +158,7 @@ export async function createEvaluacion(data: any) {
                   create: p.opciones.map((o: any, oIdx: number) => ({
                     texto: o.texto,
                     valor: o.valor,
+                    esCorrecta: o.esCorrecta || false,
                     orden: oIdx
                   }))
                 }
@@ -183,4 +184,30 @@ export async function createEvaluacion(data: any) {
     console.error("Error creating evaluacion:", error);
     return { success: false, message: "Error al crear la evaluación" };
   }
+}
+
+export async function getEvaluacionById(id: string) {
+  const tenant = await requireCurrentTenant();
+  return await prisma.evaluacion.findUnique({
+    where: { id, empresaId: tenant.id },
+    include: {
+      secciones: {
+        include: {
+          preguntas: {
+            include: {
+              opciones: true
+            },
+            orderBy: { orden: 'asc' }
+          }
+        },
+        orderBy: { orden: 'asc' }
+      },
+      asignaciones: {
+        include: {
+          evaluado: true,
+          evaluador: true
+        }
+      }
+    }
+  });
 }

@@ -1,6 +1,6 @@
 import { requireCurrentTenant } from "@/lib/tenant";
 import { AdminSidebar } from "@/components/admin-sidebar";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarProvider, SidebarTrigger, SidebarInset } from "@/components/ui/sidebar";
 
 export default async function AdminLayout({
   children,
@@ -11,18 +11,19 @@ export default async function AdminLayout({
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full">
-        <AdminSidebar empresaNombre={tenant.nombre} />
-        <main className="flex-1">
-          <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
-            <SidebarTrigger />
-            <div className="ml-auto flex items-center gap-2">
-              <span className="text-sm text-muted-foreground">{tenant.nombre}</span>
-            </div>
-          </header>
-          <div className="p-6">{children}</div>
-        </main>
-      </div>
+      <AdminSidebar empresaNombre={tenant.nombre} />
+      <SidebarInset>
+        <header className="flex h-16 shrink-0 items-center gap-4 bg-card shadow-sm px-6 relative z-10">
+          <SidebarTrigger />
+          <div className="ml-auto flex items-center gap-4">
+            {/* Espacio para futuro menú de usuario o notificaciones (Windmill Style) */}
+            <span className="text-sm font-medium text-foreground">{tenant.nombre}</span>
+          </div>
+        </header>
+        <div className="p-6 flex-1 overflow-y-auto">
+          {children}
+        </div>
+      </SidebarInset>
     </SidebarProvider>
   );
 }

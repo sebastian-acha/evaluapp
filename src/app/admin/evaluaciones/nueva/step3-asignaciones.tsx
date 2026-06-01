@@ -131,15 +131,12 @@ export function Step3Asignaciones({ data, setData }: Step3Props) {
                     return (
                       <TableCell key={evaluador.id} className="text-center p-1 border-l relative h-14">
                         <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button 
-                              variant={asignacion ? "secondary" : "ghost"} 
+                          <DropdownMenuTrigger render={<Button
+                              variant={asignacion ? "secondary" : "ghost"}
                               className={`w-full h-full text-xs font-normal whitespace-normal ${pers?.color || ''}`}
-                            >
+                            />}>
                               {asignacion ? pers?.label : "+"}
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent>
+                          </DropdownMenuTrigger>                          <DropdownMenuContent>
                             {isSelf && (
                               <DropdownMenuItem onClick={() => setAsignacion(evaluado.id, evaluador.id, "AUTOEVALUACION")}>
                                 Autoevaluación

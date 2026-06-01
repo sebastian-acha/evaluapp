@@ -49,7 +49,11 @@ export async function getReportePersona(evaluacionId: string, personaId: string)
       asignaciones: {
         where: { evaluadoId: personaId, estado: "COMPLETADO" },
         include: {
-          respuestas: true
+          respuestas: {
+            include: {
+              pregunta: true
+            }
+          }
         }
       }
     }
